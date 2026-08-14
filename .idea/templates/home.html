@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CricKing - Fantasy Cricket</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Animated background particles -->
+<div class="bg-overlay"></div>
+<div class="particles">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">🏏 <span>CricKing</span></div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/create">Create Team</a>
+        <a href="/view">My Team</a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-badge">🔥 IPL 2026 LIVE</div>
+    <h1 class="hero-title">PLAY <span class="highlight">FANTASY</span><br>WIN BIG</h1>
+    <p class="hero-sub">Pick your dream XI, outsmart millions, and rise to the top of the leaderboard</p>
+    <div class="hero-btns">
+        <a href="/create" class="btn-primary">⚡ Create Team</a>
+        <a href="/view" class="btn-outline">👁 View My Team</a>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat">
+            <span class="stat-num">2.5Cr+</span>
+            <span class="stat-label">Players</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+            <span class="stat-num">₹50L</span>
+            <span class="stat-label">Prize Pool</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+            <span class="stat-num">11</span>
+            <span class="stat-label">Players/Team</span>
+        </div>
+    </div>
+</section>
+
+<!-- Match Card -->
+<section class="match-section">
+    <h2 class="section-title">🔴 LIVE MATCH</h2>
+    <div class="match-card">
+        <div class="team-block">
+            <div class="team-flag">🇮🇳</div>
+            <div class="team-name">MI</div>
+            <div class="team-full">Mumbai Indians</div>
+        </div>
+        <div class="vs-block">
+            <div class="vs-badge">VS</div>
+            <div class="match-time">🕐 7:30 PM</div>
+            <div class="match-date">Today</div>
+        </div>
+        <div class="team-block">
+            <div class="team-flag">🏏</div>
+            <div class="team-name">CSK</div>
+            <div class="team-full">Chennai Super Kings</div>
+        </div>
+    </div>
+    <a href="/create" class="btn-primary pulse">Create Your Team Now →</a>
+</section>
+
+<!-- Features -->
+<section class="features">
+    <div class="feature-card">
+        <div class="feat-icon">🏆</div>
+        <h3>Win Prizes</h3>
+        <p>Compete in contests with massive prize pools every match day</p>
+    </div>
+    <div class="feature-card">
+        <div class="feat-icon">📊</div>
+        <h3>Live Score</h3>
+        <p>Track your fantasy points in real-time as players perform</p>
+    </div>
+    <div class="feature-card">
+        <div class="feat-icon">🧠</div>
+        <h3>Expert Tips</h3>
+        <p>Get AI-powered insights to build the perfect XI</p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <p>🏏 CricKing Fantasy &copy; 2026 | Play Responsibly</p>
+</footer>
+
+<script>
+    // Animate stat numbers
+    document.querySelectorAll('.stat-num').forEach(el => {
+        el.style.opacity = 0;
+        setTimeout(() => {
+            el.style.transition = 'opacity 1s';
+            el.style.opacity = 1;
+        }, 500);
+    });
+</script>
+</body>
+</html>

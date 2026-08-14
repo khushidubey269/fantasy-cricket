@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Team - CricKing</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="bg-overlay"></div>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">🏏 <span>CricKing</span></div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/create">Create Team</a>
+        <a href="/view" class="active">My Team</a>
+    </div>
+</nav>
+
+<div class="page-container">
+
+    <!-- Header -->
+    <div class="page-header">
+        <h2 class="page-title">🏆 My Dream XI</h2>
+        <p class="page-sub">Your selected fantasy squad</p>
+    </div>
+
+    <!-- Team Card -->
+    {% if team %}
+    <div class="team-score-card">
+        <div class="score-header">
+            <span>📊 TOTAL FANTASY POINTS</span>
+            <span class="total-pts">{{ team|length * 156 }}</span>
+        </div>
+        <div class="score-rank">
+            <span>🥇 Rank</span>
+            <span class="rank-num">#42 of 1,240</span>
+        </div>
+    </div>
+
+    <!-- Cricket Field Visual -->
+    <div class="field-visual">
+        <div class="field-label">YOUR PLAYING XI</div>
+        <div class="field-circle">🏟️</div>
+    </div>
+
+    <div class="team-list">
+        {% for p in team %}
+        <div class="team-player-card" style="animation-delay: {{ loop.index * 0.1 }}s">
+            <div class="team-player-left">
+                <div class="team-avatar">
+                    {% if loop.index == 1 %}👑
+                    {% elif loop.index == 2 %}🦁
+                    {% elif loop.index == 3 %}🧤
+                    {% elif loop.index == 4 %}💪
+                    {% elif loop.index == 5 %}🎯
+                    {% else %}⭐
+                    {% endif %}
+                </div>
+                <div>
+                    <div class="team-player-name">{{p[0]}}</div>
+                    <div class="team-player-role">
+                        {% if loop.index <= 2 %}⚡ Batsman
+                        {% elif loop.index == 3 %}🧤 Wicket-keeper
+                        {% elif loop.index == 4 %}💫 All-rounder
+                        {% else %}🎯 Bowler
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="team-player-pts">
+                <span class="pts-big">{{ loop.index * 47 + 120 }}</span>
+                <span class="pts-tag">PTS</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="view-footer">
+        <a href="/create" class="btn-primary">✏️ Edit Team</a>
+        <a href="/" class="btn-outline">🏠 Home</a>
+    </div>
+
+    {% else %}
+    <!-- Empty State -->
+    <div class="empty-state">
+        <div class="empty-icon">😔</div>
+        <h3>No Team Selected Yet</h3>
+        <p>You haven't created your fantasy team yet. Pick your best XI now!</p>
+        <a href="/create" class="btn-primary">⚡ Create Team Now</a>
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+    // Animate cards on load
+    document.querySelectorAll('.team-player-card').forEach((card, i) => {
+        card.style.opacity = 0;
+        card.style.transform = 'translateX(-30px)';
+        setTimeout(() => {
+            card.style.transition = 'all 0.5s ease';
+            card.style.opacity = 1;
+            card.style.transform = 'translateX(0)';
+        }, i * 100 + 200);
+    });
+</script>
+
+</body>
+</html>
